@@ -1,0 +1,25 @@
+Namuna test
+
+1. O'zbekiston poytaxti qaysi shahar?
+A) Samarqand
+B) Toshkent
+C) Buxoro
+D) Xiva
+
+2. 5 + 7 nechaga teng?
+A) 10
+B) 11
+C) 12
+D) 13
+
+3. Suv necha darajada qaynaydi?
+A) 50
+B) 80
+C) 90
+D) 100
+
+4. Quyidagilardan qaysi biri dasturlash tili?
+A) Python
+B) Chrome
+C) Windows
+D) Excel
