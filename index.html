@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test ishla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="test-bar" class="qizil-bar" hidden>DIQQAT! Boshqa sahifa yoki oynaga o'tsangiz test darhol tugatiladi!</div>
+
+  <main class="sahifa">
+
+    <!-- 1. Boshlash: fayllarni yuklash -->
+    <section id="bosh" class="ekran">
+      <h1>Test ishla</h1>
+      <p class="tavsif">Test faylini va javoblar faylini yuklang. Sayt savollarni ajratadi, siz testni ishlaysiz, oxirida javoblaringiz tekshiriladi.</p>
+
+      <p class="ogoh">DIQQAT! Test boshlangach boshqa sahifa, tab yoki oynaga o'tish taqiqlanadi. O'tsangiz test darhol tugatiladi va natija shu holatda hisoblanadi.</p>
+
+      <form id="yuklashForma" class="blok" novalidate>
+        <fieldset>
+          <legend>Test fayli turi</legend>
+          <label class="tanlov"><input type="radio" name="turi" value="pdf" checked> <span>PDF</span></label>
+          <label class="tanlov"><input type="radio" name="turi" value="word"> <span>Word (.docx)</span></label>
+          <label class="tanlov"><input type="radio" name="turi" value="txt"> <span>Matn (.txt)</span></label>
+        </fieldset>
+
+        <div class="yuklash-juft">
+          <div class="fayl-blok">
+            <input type="file" id="fayl" class="yashirin" accept=".pdf,application/pdf">
+            <label for="fayl" class="fayl-tugma">Test faylini yuklang</label>
+            <span id="faylNom" class="fayl-nom">Fayl tanlanmagan</span>
+            <div class="maslahat">
+              <b>Qanday yuklash kerak:</b>
+              <ul>
+                <li>Har bir savol raqamlangan bo'lsin: <code>1. Savol matni?</code></li>
+                <li>Variantlar yangi qatordan: <code>A) ... B) ... C) ... D) ...</code></li>
+                <li>Fayl turi yuqorida tanlangan turga mos bo'lsin.</li>
+                <li>PDF ichida matn bo'lishi kerak (rasm yoki skaner ishlamaydi).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="fayl-blok">
+            <input type="file" id="javobFayl" class="yashirin" accept=".pdf,.docx,.txt">
+            <label for="javobFayl" class="fayl-tugma ikkinchi-tugma">Test javobini yuklang</label>
+            <span id="javobNom" class="fayl-nom">Fayl tanlanmagan</span>
+            <div class="maslahat">
+              <b>Qanday yuklash kerak:</b>
+              <ul>
+                <li>Savol raqami va to'g'ri javob harfi: <code>1-A 2-C 3-B</code></li>
+                <li>Yoki har qatorda bittadan: <code>1. A</code></li>
+                <li>Raqamlar test faylidagi savol raqamlariga mos bo'lsin.</li>
+                <li>PDF, Word (.docx) yoki matn (.txt) bo'lishi mumkin.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p id="xato" class="xato" role="alert"></p>
+        <button type="submit" class="asosiy">Testni tayyorlash</button>
+      </form>
+    </section>
+
+    <!-- 2. Yuklanmoqda -->
+    <section id="yuklanmoqda" class="ekran markazda" hidden>
+      <div class="aylana"></div>
+      <h2>Test tayyorlanmoqda...</h2>
+      <p class="tavsif">Fayllar o'qilmoqda va savollar ajratilmoqda. Bir necha soniya kuting.</p>
+    </section>
+
+    <!-- 3. Tayyor -->
+    <section id="tayyor" class="ekran markazda" hidden>
+      <h2><span id="savolSoni">0</span> ta savol tayyor</h2>
+      <p id="eslatmaTayyor" class="tavsif" hidden></p>
+      <p class="ogoh">DIQQAT! Boshqa sahifaga o'tsangiz test tugatiladi.</p>
+      <button id="boshlash" class="asosiy">Testni boshlash</button>
+    </section>
+
+    <!-- 4. Test -->
+    <section id="test" class="ekran" hidden>
+      <div class="test-tepa">
+        <strong id="hisob">1 / 1</strong>
+        <span id="vaqt">00:00</span>
+      </div>
+      <div class="chiziq"><div id="olchov"></div></div>
+      <div id="raqamlar" class="raqamlar"></div>
+
+      <h2 id="savolMatni" class="savol"></h2>
+      <div id="variantlar" class="variantlar" role="radiogroup"></div>
+
+      <p id="eslatma" class="xato"></p>
+      <div class="tugmalar">
+        <button id="oldingi" class="ikkinchi">Oldingi</button>
+        <button id="keyingi" class="asosiy">Keyingi</button>
+      </div>
+    </section>
+
+    <!-- 5. Natija -->
+    <section id="natija" class="ekran" hidden>
+      <p id="majburiy" class="ogoh" hidden></p>
+      <div class="natija-tepa">
+        <div id="halqa" class="halqa"><span id="foiz">0%</span></div>
+        <div>
+          <h2 id="sarlavha"></h2>
+          <p id="tavsiya" class="tavsif"></p>
+        </div>
+      </div>
+
+      <ul class="statistika">
+        <li><b id="jami">0</b> Jami savol</li>
+        <li class="yashil"><b id="togri">0</b> To'g'ri</li>
+        <li class="qizil"><b id="notogri">0</b> Noto'g'ri</li>
+        <li><b id="javobsiz">0</b> Javobsiz</li>
+        <li><b id="sarfVaqt">0</b> Vaqt</li>
+      </ul>
+
+      <div class="tugmalar">
+        <button id="korish" class="ikkinchi">Javoblarni ko'rish</button>
+        <button id="qayta" class="ikkinchi">Qayta ishlash</button>
+        <button id="yangi" class="asosiy">Yangi test ishlash</button>
+      </div>
+      <div id="tahlil" class="tahlil" hidden></div>
+    </section>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="tahlil.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
