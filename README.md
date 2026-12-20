@@ -37,4 +37,4 @@ yoki har qatorda `1. A`, `2) c`. Namuna fayllar `namuna` papkasida.
 HTML, CSS, JavaScript, mammoth.js (Word o'qish), pdf.js (PDF o'qish)
 
 ## Muallif
-Ismingizni shu yerga yozing
+Farrux Hakimboyev
